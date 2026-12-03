@@ -301,3 +301,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   }
   .mobile-nav .mobile-search-fab svg { stroke-width: 2.5; }
 }
+@media (max-width: 760px) {
+  .topbar {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+    height: auto;
+    min-height: calc(66px + env(safe-area-inset-top, 0px));
+  }
+
+  .topbar .searchbox {
+    margin-top: 8px;
+  }
+}
