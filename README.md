@@ -1,34 +1,55 @@
 # Wave Music
 
-PWA musik bergaya Spotify dengan pencarian metadata YouTube dan playback melalui YouTube IFrame Player API. Tidak ada akun; playlist, favorit, dan riwayat disimpan di browser.
+Wave Music is a personal, installable music web app. It uses YouTube Data API v3 for search and the official YouTube IFrame Player API for playback. Likes, playlists, and recently played tracks are stored locally in the browser.
 
-## 1. Install
-```bash
-npm install
-```
+## Requirements
 
-## 2. YouTube API key
-Buat project di Google Cloud Console, aktifkan **YouTube Data API v3**, buat API key, lalu buat file `.env.local`:
-```env
-YOUTUBE_API_KEY=masukkan_api_key_di_sini
-```
-Batasi API key untuk YouTube Data API v3 dan jangan pernah menaruh key di kode client atau mengunggah `.env.local` ke GitHub. Tanpa API key, UI dan contoh lagu tetap bisa dibuka, tetapi pencarian tidak aktif.
+- Node.js 20.9 or newer
+- A Google Cloud API key with YouTube Data API v3 enabled
 
-## 3. Run
-```bash
-npm run dev
-```
-Buka http://localhost:3000
+## Setup
 
-## 4. Production
+1. Install packages:
+
+   ```bash
+   npm install
+   ```
+
+2. Create `.env.local` in the project root:
+
+   ```env
+   YOUTUBE_API_KEY=your_google_cloud_api_key
+   ```
+
+3. Start development:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open http://localhost:3000.
+
+## Production
+
 ```bash
 npm run build
-npm start
+npm run start
 ```
 
-## Catatan
-- Pemutaran dilakukan oleh YouTube IFrame Player resmi. Konten tertentu mungkin tidak dapat diputar karena pembatasan pemilik video, wilayah, usia, atau embedding.
-- Browser dapat membatasi autoplay; pengguna mungkin perlu menekan tombol Play.
-- Service worker menyimpan shell dasar untuk fallback offline. Pencarian YouTube dan streaming tetap membutuhkan internet.
-- Data playlist disimpan lokal pada browser/perangkat yang digunakan dan tidak tersinkron antarperangkat.
-- Hormati YouTube API Services Terms, branding, dan ketentuan pemutaran.
+## Features
+
+- YouTube music search and official embedded playback
+- Home, Search, Library, liked tracks, playlists, and recently played
+- Queue, shuffle, repeat, volume, seek, previous and next controls
+- Responsive desktop and mobile layouts
+- Installable PWA shell with basic offline app-shell fallback
+- Local browser storage; no account required
+
+## Important notes
+
+- Search and YouTube playback require an internet connection.
+- Offline mode only provides the cached app shell; it does not download or cache music.
+- Some YouTube videos may disallow embedding or be unavailable in certain regions/accounts.
+- Playback is provided by YouTube's official embedded player. This app does not extract or download audio.
+- Restrict your Google API key to YouTube Data API v3 and configure appropriate application restrictions in Google Cloud Console.
+- Do not commit `.env.local` or share your API key.
